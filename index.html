@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11111b">
+  <title>El rincón de Matías</title>
+  <style>
+    :root { color-scheme: dark; --bg:#101018; --panel:#191923; --line:#323244; --text:#f4f1ff; --muted:#b5b0c8; --gold:#e8bd72; --violet:#9376d8; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:radial-gradient(ellipse at 50% -15%, #3a2b56 0, transparent 52%),var(--bg); color:var(--text); font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    a { color:inherit; }
+    .wrap { width:min(1040px,92%); margin:auto; }
+    header { padding:26px 0; border-bottom:1px solid #ffffff16; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:750; letter-spacing:.04em; }
+    .sigil { display:grid; place-items:center; width:38px; height:38px; border:1px solid #e8bd7280; border-radius:12px; color:var(--gold); font-size:20px; }
+    .hero { padding:86px 0 62px; text-align:center; }
+    .eyebrow { color:var(--gold); text-transform:uppercase; letter-spacing:.2em; font-size:.78rem; font-weight:700; }
+    h1 { margin:14px 0 8px; font-size:clamp(2.7rem,8vw,5.4rem); line-height:1.02; letter-spacing:-.055em; }
+    h1 span { color:var(--gold); }
+    .intro { max-width:620px; margin:20px auto 28px; color:var(--muted); font-size:1.1rem; }
+    .button { display:inline-block; padding:12px 20px; border-radius:999px; background:var(--gold); color:#21190e; font-weight:750; text-decoration:none; box-shadow:0 8px 30px #e8bd7230; }
+    main { padding:16px 0 76px; }
+    .section-title { margin:0 0 8px; font-size:1.65rem; }
+    .section-copy { margin:0 0 20px; color:var(--muted); }
+    .game-frame { min-height:390px; display:grid; place-items:center; overflow:hidden; border:1px solid var(--line); border-radius:22px; background:linear-gradient(145deg,#1b1b29,#12121a); box-shadow:0 20px 70px #0005; }
+    .placeholder { max-width:510px; padding:36px 22px; text-align:center; }
+    .placeholder .icon { font-size:2.5rem; color:var(--gold); }
+    .placeholder h3 { margin:8px 0; font-size:1.35rem; }
+    .placeholder p { margin:0; color:var(--muted); }
+    iframe { display:block; width:100%; height:min(75vh,760px); min-height:390px; border:0; background:#000; }
+    .about { margin-top:22px; padding:22px 24px; border:1px solid var(--line); border-radius:18px; background:#ffffff06; }
+    .about h2 { margin:0 0 6px; font-size:1.15rem; }
+    .about p { margin:0; color:var(--muted); }
+    footer { padding:24px 0 36px; border-top:1px solid #ffffff16; color:var(--muted); text-align:center; font-size:.9rem; }
+    code { color:#ffe0a3; }
+    @media(max-width:600px) { .hero{padding:62px 0 44px}.game-frame,iframe{min-height:300px}.about{padding:18px} }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap brand"><span class="sigil" aria-hidden="true">✦</span><span>EL RINCÓN DE MATÍAS</span></div>
+  </header>
+  <section class="hero wrap">
+    <div class="eyebrow">Un mundo creado por mí</div>
+    <h1>Hola, soy <span>Matías</span></h1>
+    <p class="intro">Bienvenido a mi página. Aquí compartiré mis proyectos y aventuras; pronto podrás jugar aquí mismo a mi juego de Godot.</p>
+    <a class="button" href="#juego">Ir al juego ↓</a>
+  </section>
+  <main class="wrap" id="juego">
+    <h2 class="section-title">Mi juego</h2>
+    <p class="section-copy">Dark Fantasy · Hecho con Godot</p>
+    <div class="game-frame" id="game-frame">
+      <div class="placeholder" id="placeholder">
+        <div class="icon" aria-hidden="true">⚔</div>
+        <h3>El juego aparecerá aquí</h3>
+        <p>Cuando publiques la exportación web de Godot, conecta su página HTML en esta plantilla y el juego se mostrará en este espacio.</p>
+      </div>
+    </div>
+    <section class="about">
+      <h2>Sobre este proyecto</h2>
+      <p>Estoy preparando esta página para compartir mi juego. La versión web necesita estar alojada junto con sus archivos de Godot para que funcione en el navegador.</p>
+    </section>
+  </main>
+  <footer><div class="wrap">© 2026 Matías · Página personal</div></footer>
+  <script>
+    // Para añadir el juego más adelante, cambia la URL por la de tu exportación web publicada.
+    // Ejemplo: const GAME_URL = "https://tu-sitio.example/Dark%20fantasy2.html";
+    const GAME_URL = "";
+    if (GAME_URL) {
+      const frame = document.getElementById("game-frame");
+      const placeholder = document.getElementById("placeholder");
+      const iframe = document.createElement("iframe");
+      iframe.src = GAME_URL;
+      iframe.title = "Juego Dark Fantasy de Matías";
+      iframe.allow = "autoplay; fullscreen; gamepad";
+      iframe.allowFullscreen = true;
+      frame.replaceChild(iframe, placeholder);
+    }
+  </script>
+</body>
+</html>
